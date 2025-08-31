@@ -25,13 +25,9 @@
               }
             ],
             "styles": [
+              "src/custom-theme.scss",
               "src/styles.css"
-            ],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
-            "ssr": {
-              "entry": "src/server.ts"
-            }
+            ]
           },
           "configurations": {
             "production": {
@@ -93,5 +89,9 @@
         }
       }
     }
+
+  },
+  "cli": {
+    "analytics": "6147d74a-c6c0-43ee-ade8-ccaa0b374583"
   }
 }

@@ -1,0 +1,24 @@
+<mat-toolbar class="navbar-toolbar" color="primary">
+  <a class="brand" routerLink="/">
+    <mat-icon>flash_on</mat-icon>
+    <span>MiMarca</span>
+  </a>
+  <span class="spacer"></span>
+  <nav class="nav-actions">
+    <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+      <mat-icon>home</mat-icon>&nbsp;Inicio
+    </a>
+    <a mat-button routerLink="/usuarios" routerLinkActive="active">
+      <mat-icon>inventory_2</mat-icon>&nbsp;Usuarios
+    </a>
+    <a mat-button routerLink="/motos" routerLinkActive="active">
+      <mat-icon>build</mat-icon>&nbsp;Motos
+    </a>
+    <a mat-button routerLink="/contacto" routerLinkActive="active">
+      <mat-icon>mail</mat-icon>&nbsp;Contacto
+    </a>
+    <button mat-raised-button>
+      <mat-icon>login</mat-icon>&nbsp;Ingresar
+    </button>
+  </nav>
+</mat-toolbar>
