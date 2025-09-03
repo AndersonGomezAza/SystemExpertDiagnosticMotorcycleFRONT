@@ -26,13 +26,21 @@ El objetivo es permitir a los usuarios interactuar de manera sencilla con el sis
 
 
 ## Estructura principal del proyecto
+
 src/
+
  ├── app/
+
  │   ├── components/   # Componentes UI (formularios, tablas, resultados)
+
  │   ├── services/     # Conexión con el backend (API REST)
+
  │   ├── models/       # Interfaces y tipos de datos
+
  │   └── pages/        # Vistas principales
+
  ├── assets/           # Recursos estáticos
+
  └── environments/     # Configuración de entornos
 
 ## 🌐 Comunicación con el backend
