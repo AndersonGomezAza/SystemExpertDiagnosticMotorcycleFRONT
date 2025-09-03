@@ -1,59 +1,53 @@
-# FrontendWom
+# 🏍️ Sistema Experto de Diagnóstico de Motos - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.1.
+Este proyecto corresponde a la interfaz gráfica del **Sistema Experto de Diagnóstico de Motos**, desarrollado con **Angular +20**.  
+El objetivo es permitir a los usuarios interactuar de manera sencilla con el sistema para identificar fallas y obtener soluciones sugeridas.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🚀 Tecnologías utilizadas
+- [Angular 20+](https://angular.dev/) - Framework frontend
+- [TypeScript](https://www.typescriptlang.org/) - Lenguaje principal
+- [RxJS](https://rxjs.dev/) - Manejo de programación reactiva
+- [Bootstrap / Tailwind (opcional)] - Estilos y UI
+- [REST API](https://spring.io/projects/spring-boot) - Conexión con el backend
 
-```bash
-ng serve
-```
+## ⚙️ Instalación y ejecución
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/tu-usuario/sistema-experto-motos-frontend.git
+   cd sistema-experto-motos-frontend 
+   ```
 
-## Code scaffolding
+2. Instalar dependencias:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+3. Ejecutar el servidor de desarrollo:
 
-```bash
-ng generate component component-name
-```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Estructura principal del proyecto
+src/
+ ├── app/
+ │   ├── components/   # Componentes UI (formularios, tablas, resultados)
+ │   ├── services/     # Conexión con el backend (API REST)
+ │   ├── models/       # Interfaces y tipos de datos
+ │   └── pages/        # Vistas principales
+ ├── assets/           # Recursos estáticos
+ └── environments/     # Configuración de entornos
 
-```bash
-ng generate --help
-```
+## 🌐 Comunicación con el backend
 
-## Building
+El frontend se comunica con la API REST desarrollada en Spring Boot, la cual maneja el motor de inferencia y la base de datos de fallas, causas y soluciones.
 
-To build the project run:
+La URL base de la API se configura en:
 
-```bash
-ng build
-```
+src/environments/environment.ts
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## ✨ Autor
 
-## Running unit tests
+### Proyecto desarrollado por:
+### Anderson Rene Gomez Aza
+### Ingeniero en sistemas
+### Github: https://github.com/AndersonGomezAza
+### LinkedIn: https://www.linkedin.com/in/anderson-aza
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
