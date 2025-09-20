@@ -1,8 +1,11 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { catchError, tap } from 'rxjs/operators';
 import { throwError } from 'rxjs';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const router = inject(Router);
   const token = localStorage.getItem('token');
 
   const authReq = token
@@ -26,7 +29,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (err.status === 401) {
         console.warn('Token expirado o no válido. Cerrando sesión...');
         localStorage.removeItem('token');
-        window.location.href = '/login';
+        router.navigate(['/login']);
       }
       return throwError(() => err);
     })

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { UsuarioService } from '../../services/usuario-service';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-usuario-component',
@@ -13,13 +13,14 @@ export class UsuarioComponent {
 
   usuarios: any = [];
 
-  constructor(private usuarioService: UsuarioService) {}
+  constructor(private apiService: ApiService) {}
 
   ngOnInit(){
-    this.usuarioService.getUsuarios().subscribe({
+    this.apiService.getAll('usuarios').subscribe({
       next: data => {
         this.usuarios = data;
-        localStorage.setItem('Usuarios', JSON.stringify(data))},
+        localStorage.setItem('Usuarios', JSON.stringify(data));
+      },
       error: err => console.error('Error al cargar usuarios', err)
     });
   }

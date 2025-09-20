@@ -1,33 +1,88 @@
+/* Barra principal */
 .navbar-toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  backdrop-filter: saturate(180%) blur(6px);
-  background: linear-gradient(90deg, var(--mdc-filled-button-container-color, #1976d2), #512da8);
-  color: white;
-  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 64px;
+  background: #4facfe; /* mismo gradiente del login */
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-.brand {
-  font-weight: 700;
-  letter-spacing: .3px;
+/* Marca / logo */
+.navbar-toolbar .brand {
   display: flex;
   align-items: center;
-  gap: .5rem;
   text-decoration: none;
-  color: inherit;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.2rem;
 }
 
-.spacer {
-  flex: 1 1 auto;
+.navbar-toolbar .brand mat-icon {
+  margin-right: 6px;
+  font-size: 28px;
 }
 
+/* Contenedor de enlaces */
 .nav-actions {
   display: flex;
-  gap: .25rem;
+  align-items: center;
+  gap: 10px;
 }
 
-a.active {
+/* Enlaces principales */
+.nav-actions a[mat-button] {
+  color: #fff;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 6px 12px;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-actions a[mat-button]:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.nav-actions a.active {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Íconos en los enlaces */
+.nav-actions a[mat-button] mat-icon {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Botón de cerrar sesión */
+.nav-actions button[mat-raised-button] {
+  background-color: #e74c3c;       /* rojo para destacar logout */
+  color: #fff;
   font-weight: 600;
-  border-bottom: 2px solid white;
+  border-radius: 6px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.25s ease;
+}
+
+.nav-actions button[mat-raised-button]:hover {
+  background-color: #c0392b;
+}
+
+.nav-actions button[mat-raised-button] mat-icon {
+  margin-right: 4px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .navbar-toolbar {
+    padding: 0 12px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
 }
