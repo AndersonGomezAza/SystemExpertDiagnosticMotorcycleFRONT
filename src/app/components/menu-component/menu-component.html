@@ -1,24 +1,50 @@
 <mat-toolbar class="navbar-toolbar" color="primary">
-  <a class="brand" routerLink="/">
-    <mat-icon>build</mat-icon>
+  <a class="brand" routerLink="/inicio">
+    <img src="assets/logo.webp" alt="Foto Logo">
     <span>Moto Diagnostic</span>
   </a>
   <span class="spacer"></span>
-  <nav class="nav-actions">
+   <nav class="nav-actions">
     <a mat-button routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
       <mat-icon>home</mat-icon>&nbsp;Inicio
     </a>
+
     <a mat-button routerLink="/usuarios" routerLinkActive="active">
-      <mat-icon>inventory_2</mat-icon>&nbsp;Usuarios
+      <mat-icon>supervised_user_circle</mat-icon>&nbsp;Usuarios
     </a>
+
     <a mat-button routerLink="/motos" routerLinkActive="active">
-      <mat-icon>build</mat-icon>&nbsp;Motos
+      <mat-icon>motorcycle</mat-icon>&nbsp;Motos
     </a>
-    <a mat-button routerLink="/contacto" routerLinkActive="active">
-      <mat-icon>mail</mat-icon>&nbsp;Contacto
+
+    <a mat-button routerLink="/dianosticos" routerLinkActive="active">
+      <mat-icon>settings</mat-icon>&nbsp;Dianosticos
     </a>
+
+    <button mat-button [matMenuTriggerFor]="sistemaExpertoMenu">
+      <mat-icon>fitness_center</mat-icon>&nbsp;Sistema Experto ▾
+    </button>
+    <mat-menu class="sistema-experto-menu" #sistemaExpertoMenu="matMenu">
+      <button mat-menu-item routerLink="/causas">
+        <mat-icon>search</mat-icon>&nbsp;Causas
+      </button>
+      <button mat-menu-item routerLink="/fallas">
+        <mat-icon>build</mat-icon>&nbsp;Fallas
+      </button>
+      <button mat-menu-item routerLink="/reglas">
+        <mat-icon>list-all</mat-icon>&nbsp;Reglas
+      </button>
+      <button mat-menu-item routerLink="/sintomas">
+        <mat-icon>healing</mat-icon>&nbsp;Síntomas
+      </button>
+      <button mat-menu-item routerLink="/soluciones">
+        <mat-icon>check_circle</mat-icon>&nbsp;Soluciones
+      </button>
+    </mat-menu>
+
     <button mat-raised-button color="warn" (click)="logout()">
       <mat-icon>logout</mat-icon>&nbsp;Cerrar sesión
     </button>
+ 
   </nav>
 </mat-toolbar>

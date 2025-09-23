@@ -1,11 +1,4 @@
-<!-- <div class="dashboard-container">
-
-  <header class="dashboard-header">
-    <h1 class="dashboard-title">Panel de Control de Diagnóstico de Motocicletas 🏍️</h1>
-    <p class="dashboard-subtitle">Vista general y análisis en tiempo real de tu sistema experto.</p>
-  </header>
-
-  <hr>
+<div class="dashboard-container">
 
   <section class="summary-section">
     <h2>Resumen del Sistema</h2>
@@ -14,7 +7,7 @@
       <app-card-component
         [title]="'Diagnósticos Completados'"
         [value]="totalDiagnostics"
-        [icon]="'✅'"
+        [icon]="'🏁'"
         [subtitle]="'Total de diagnósticos realizados hasta la fecha.'">
       </app-card-component>
 
@@ -26,19 +19,17 @@
       </app-card-component>
 
       <app-card-component
-        [title]="'Tiempo Promedio'"
-        [value]="averageTime"
-        [unit]="'min'"
-        [icon]="'⏱️'"
-        [subtitle]="'Tiempo promedio para finalizar un diagnóstico.'">
+        [title]="'Vehículos Confirmados'"
+        [value]="confirmedVehicles"
+        [icon]="'✅'"
+        [subtitle]="'Motocicletas con diagnóstico confirmado y listo para iniciar.'">
       </app-card-component>
 
       <app-card-component
-        [title]="'Precisión del Sistema'"
-        [value]="accuracyRate"
-        [unit]="'%'"
-        [icon]="'🎯'"
-        [subtitle]="'Porcentaje de diagnósticos confirmados como correctos.'">
+        [title]="'Clientes Registrados'"
+        [value]="registeredClients"
+        [icon]="'👥'"
+        [subtitle]="'Total de clientes registrados en el sistema.'">
       </app-card-component>
     </div>
   </section>
@@ -46,54 +37,52 @@
   <hr>
 
   <section class="charts-section">
+    
     <div class="grid-container-charts">
-
       <div class="chart-card">
         <h3>Estado de Diagnósticos</h3>
-        <p class="chart-subtitle">Análisis visual de los diagnósticos en curso y finalizados.</p>
-        <canvas baseChart
-          [data]="pieChartData"
-          [options]="pieChartOptions"
-          [type]="'pie'">
-        </canvas>
+        <div class="pie-wrapper">
+          <canvas
+            baseChart
+            [data]="pieChartData"
+            [options]="pieChartOptions"
+            [type]="'pie'">
+          </canvas>
+        </div>
       </div>
 
       <div class="chart-card">
         <h3>Top 5 Marcas Más Diagnosticadas</h3>
-        <p class="chart-subtitle">Marcas que más han pasado por el sistema de diagnóstico.</p>
-        <canvas baseChart
-          [data]="barChartData"
-          [options]="barChartOptions"
-          [type]="'bar'">
-        </canvas>
+        <div class="bar-wrapper">
+          <canvas baseChart
+            [data]="barChartData"
+            [options]="barChartOptions"
+            [type]="'bar'">
+          </canvas>
+        </div>
       </div>
     </div>
-  </section>
-
-  <hr>
-
-  <section class="failures-section">
-    <h2>Análisis de Fallas</h2>
     <div class="grid-container-charts">
-
       <div class="chart-card">
         <h3>Fallas Más Frecuentes</h3>
-        <p class="chart-subtitle">Las fallas o problemas más comúnmente diagnosticados.</p>
-        <canvas baseChart
-          [data]="horizontalBarChartData"
-          [options]="horizontalBarChartOptions"
-          [type]="'bar'">
-        </canvas>
+        <div class="bar-wrapper">
+          <canvas baseChart
+            [data]="horizontalBarChartData"
+            [options]="horizontalBarChartOptions"
+            [type]="'bar'">
+          </canvas>
+        </div>
       </div>
 
       <div class="chart-card">
         <h3>Causas Principales de Fallas</h3>
-        <p class="chart-subtitle">Desglose de fallas por la causa raíz del problema.</p>
-        <canvas baseChart
-          [data]="doughnutChartData"
-          [options]="doughnutChartOptions"
-          [type]="'doughnut'">
-        </canvas>
+        <div class="doughnut-wrapper">
+          <canvas baseChart
+            [data]="doughnutChartData"
+            [options]="doughnutChartOptions"
+            [type]="'doughnut'">
+          </canvas>
+        </div>
       </div>
     </div>
   </section>
@@ -109,18 +98,40 @@
             <th>ID</th>
             <th>Fecha</th>
             <th>Vehículo</th>
-            <th>Falla Principal</th>
+            <th>Fallas</th>
+            <th>Causas</th>
+            <th>Solucion</th>
             <th>Estado</th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let diagnostic of recentDiagnostics">
-            <td>{{ diagnostic.id }}</td>
-            <td>{{ diagnostic.date | date: 'shortDate' }}</td>
-            <td>{{ diagnostic.brand }} {{ diagnostic.model }}</td>
-            <td>{{ diagnostic.failure }}</td>
-            <td [ngClass]="{'status-completed': diagnostic.status === 'Completado'}">
-              {{ diagnostic.status }}
+          <tr *ngFor="let diagnostico of lastDiagnostics">
+            <td>{{ diagnostico.id_diagnostico }}</td>
+            <td>{{ diagnostico.fecha | date: 'shortDate' }}</td>
+            <td>{{ diagnostico.motocicleta.marca }} {{ diagnostico.motocicleta.modelo }}</td>
+            <td>
+              <ul>
+                <li *ngFor="let f of diagnostico.fallas">
+                  {{ f.descripcion }}
+                </li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li *ngFor="let c of diagnostico.causas">
+                  {{ c.descripcion }}
+                </li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li *ngFor="let s of diagnostico.soluciones">
+                  {{ s.descripcion }}
+                </li>
+              </ul>
+            </td>
+            <td [ngClass]="{'estado-completed': diagnostico.estado === 'solucionado'}">
+              {{ diagnostico.estado }}
             </td>
           </tr>
         </tbody>
@@ -128,48 +139,4 @@
     </div>
   </section>
 
-</div> -->
-
-<ul>
-  <strong>Diagnosticos</strong>
-  <li *ngFor="let diagnostico of diagnosticos">
-    <ul>
-      <strong>Motocicleta</strong>
-      <ul>
-        <li><strong>Marca:</strong> {{diagnostico.motocicleta.marca}}</li>
-        <li><strong>Modelo:</strong> {{diagnostico.motocicleta.modelo}}</li>
-      </ul>
-    </ul>
-    <ul>
-      <Strong>Usuario</Strong>
-      <ul>
-        <li><strong>Nombre: </strong> {{diagnostico.motocicleta.usuarios.nombre_usuario}}</li>
-        <li><strong>Telefono: </strong> {{diagnostico.motocicleta.usuarios.telefono}}</li>
-      </ul>
-    </ul>
-    <ul>
-      <strong>Causas:</strong>
-      <ul>
-        <li *ngFor="let c of diagnostico.causas">
-          {{ c.descripcion }}
-        </li>
-      </ul>
-    </ul>
-    <ul>
-      <strong>Sintomas:</strong>
-      <ul>
-        <li *ngFor="let s of diagnostico.sintomas">
-          {{ s.descripcion }}
-        </li>
-      </ul>
-    </ul>
-    <ul>
-      <strong>Soluciones:</strong>
-      <ul>
-        <li *ngFor="let s of diagnostico.soluciones">
-          {{ s.descripcion }}
-        </li>
-      </ul>
-    </ul>
-  </li>
-</ul>
+</div>

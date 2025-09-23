@@ -1,10 +1,9 @@
 /* Barra principal */
 .navbar-toolbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   padding: 0 24px;
-  height: 64px;
+  height: 80px;
   background: #4facfe; /* mismo gradiente del login */
   color: #fff;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,28 +12,35 @@
 
 /* Marca / logo */
 .navbar-toolbar .brand {
+  width: 20%;
   display: flex;
   align-items: center;
+  justify-content: space-evenly;
   text-decoration: none;
   color: #fff;
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 29px;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
-.navbar-toolbar .brand mat-icon {
+.navbar-toolbar .brand img {
   margin-right: 6px;
-  font-size: 28px;
+  width: 90px;
 }
 
 /* Contenedor de enlaces */
 .nav-actions {
+  width: 80%;
   display: flex;
   align-items: center;
+  justify-content: end;
   gap: 10px;
 }
 
 /* Enlaces principales */
-.nav-actions a[mat-button] {
+.nav-actions a[mat-button], .nav-actions button[mat-button] {
+  height: 50px;
+  width: 13%;
   color: #fff;
   font-weight: 500;
   border-radius: 6px;
@@ -42,17 +48,17 @@
   transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
-.nav-actions a[mat-button]:hover {
+.nav-actions a[mat-button]:hover, .nav-actions button[mat-button]:hover  {
   background-color: rgba(255, 255, 255, 0.2);
   transform: translateY(-1px);
 }
 
-.nav-actions a.active {
+.nav-actions a.active, .nav-actions button.active {
   background-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Íconos en los enlaces */
-.nav-actions a[mat-button] mat-icon {
+.nav-actions a[mat-button] mat-icon, .nav-actions button[mat-button] {
   vertical-align: middle;
   margin-right: 4px;
 }
@@ -75,6 +81,22 @@
 
 .nav-actions button[mat-raised-button] mat-icon {
   margin-right: 4px;
+}
+
+/* ::ng-deep permite atravesar el encapsulamiento de Angular */
+::ng-deep .sistema-experto-menu {
+  width: 187.5px;
+  background-color: #4facfe !important;
+}
+
+::ng-deep .sistema-experto-menu .mat-mdc-menu-item, ::ng-deep .sistema-experto-menu .mat-mdc-menu-item .mat-icon {
+  color: #fff !important;
+  transition: background-color 0.25s ease, transform 0.2s ease !important;
+}
+
+::ng-deep .sistema-experto-menu .mat-mdc-menu-item:not([disabled]):hover  {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-1px) !important;
 }
 
 /* Responsivo */
