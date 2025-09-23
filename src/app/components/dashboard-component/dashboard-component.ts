@@ -82,6 +82,7 @@ export class DashboardComponent implements OnInit{
         this.diagnosticos = data;
         localStorage.setItem('diagnosticos', JSON.stringify(data));
         this.lastDiagnostics = data
+          .filter((d: any) => d.estado === 'solucionado')  
           .sort((a:any, b:any) => new Date(b.fecha).getTime() - new Date(a.fecha).getTime()) 
           .slice(0, 10);
         this.totalDiagnostics = this.diagnosticos.filter(d => d.estado === 'solucionado').length;

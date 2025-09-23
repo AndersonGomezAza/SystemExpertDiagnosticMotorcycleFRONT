@@ -37,7 +37,7 @@
   <hr>
 
   <section class="charts-section">
-    
+    <h2>Graficas de Indicadores </h2>
     <div class="grid-container-charts">
       <div class="chart-card">
         <h3>Estado de Diagnósticos</h3>
@@ -90,7 +90,7 @@
   <hr>
 
   <section class="recent-diagnostics-section">
-    <h2>Últimos Diagnósticos Realizados</h2>
+    <h2>Últimos Diagnósticos Solucionados y Entregados</h2>
     <div class="table-container">
       <table>
         <thead>
@@ -101,7 +101,6 @@
             <th>Fallas</th>
             <th>Causas</th>
             <th>Solucion</th>
-            <th>Estado</th>
           </tr>
         </thead>
         <tbody>
@@ -129,9 +128,6 @@
                   {{ s.descripcion }}
                 </li>
               </ul>
-            </td>
-            <td [ngClass]="{'estado-completed': diagnostico.estado === 'solucionado'}">
-              {{ diagnostico.estado }}
             </td>
           </tr>
         </tbody>
