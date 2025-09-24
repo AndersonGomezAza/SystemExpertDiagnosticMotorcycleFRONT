@@ -19,11 +19,14 @@ export class DashboardComponent implements OnInit{
   
   diagnosticos:any = [];
   usuarios:any = [];
+  motos:any = [];
   totalDiagnostics:any;
   pendingVehicles:any;
   confirmedVehicles:any;
   registeredClients:any;
+  registeredMotorcicle:any;
   lastDiagnostics:any;
+  cilindrajeModa:any;
 
   horizontalBarChartData!: ChartData<'bar'>;
   horizontalBarChartOptions: ChartOptions<'bar'> = {
@@ -74,13 +77,14 @@ export class DashboardComponent implements OnInit{
   ngOnInit(): void {
     this.obtenerDataDiagnosticos();
     this.obtenerDataUsuarios();
+    this.obtenerDataMotos();
   }
 
   obtenerDataDiagnosticos(){
     this.apiService.getAll('diagnosticos').subscribe({
       next: data => { 
         this.diagnosticos = data;
-        localStorage.setItem('diagnosticos', JSON.stringify(data));
+        localStorage.setItem('Diagnosticos', JSON.stringify(data));
         this.lastDiagnostics = data
           .filter((d: any) => d.estado === 'solucionado')  
           .sort((a:any, b:any) => new Date(b.fecha).getTime() - new Date(a.fecha).getTime()) 
@@ -99,12 +103,36 @@ export class DashboardComponent implements OnInit{
     this.apiService.getAll('usuarios').subscribe({
       next: data => { 
         this.usuarios = data;
-        localStorage.setItem('usuarios', JSON.stringify(data));
+        localStorage.setItem('Usuarios', JSON.stringify(data));
         this.registeredClients = this.usuarios.filter(u =>
           u.rol && u.rol.some(r => r.nombre === 'Cliente')
           ).length;
       },
       error: err => console.error('Error al cargar usuarios', err)
+    });
+  }
+
+  obtenerDataMotos(){
+    this.apiService.getAll('motocicletas').subscribe({
+      next: data => { 
+        this.motos = data;
+        localStorage.setItem('Motos', JSON.stringify(data));
+        this.registeredMotorcicle = this.motos.length;
+
+        const cilindros: number[] = this.motos.map(m =>
+          parseInt(String(m.cilindraje).replace(/\D/g, ''), 10)
+        );
+
+        const freq: Record<number, number> = {};
+        cilindros.forEach(c => freq[c] = (freq[c] || 0) + 1);
+
+        // la clave [0][0] es string ⇒ convertimos a número
+        this.cilindrajeModa = Number(
+          Object.entries(freq)
+            .sort((a, b) => b[1] - a[1])[0][0]
+        );
+      },
+      error: err => console.error('Error al cargar Motos', err)
     });
   }
 
